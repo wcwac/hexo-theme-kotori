@@ -1,0 +1,27 @@
+
+
+<!DOCTYPE html>
+<html lang="<%=config.language%>">
+<head>
+  <%-partial('partials/head')%>
+</head>
+  <body class="notransition">
+    <script>
+      const initTheme = (state) => {
+        if (state === "dark") {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      };
+      initTheme(localStorage.getItem("theme"));
+      
+      setTimeout(() => document.body.classList.remove("notransition"), 75);
+    </script>
+  <%-partial('partials/header')%>
+  <section class="main-section">
+      <%- body %>
+  </section>
+  <%-partial('partials/foot')%>
+</body>
+</html>

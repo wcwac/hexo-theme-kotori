@@ -1,0 +1,35 @@
+
+<div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="post-list">
+    <% 
+      const postsByYear = {};
+      site.posts.sort('date', -1).forEach(function(post) {
+        const year = post.date.year();
+        if (!postsByYear[year]) {
+          postsByYear[year] = [];
+        }
+        postsByYear[year].push(post);
+      });
+    %>
+
+    <% for (const year in postsByYear) { %>
+      <div class="content-title mb-6">
+        <h2 class="text-2xl font-semibold text-zinc-800">
+          <span><%- year %></span>
+        </h2>
+      </div>
+
+      <% postsByYear[year].forEach(function(item) { %>
+        <div class="archive-post-item" title="<%- item.title %>">
+          <div class="archive-post-date"><%- item.date.format("MM-DD") %></div>
+          <div class="archive-post-title">
+            <a href="<%- url_for(item.path) %>">
+              <span><%- item.title %></span>
+            </a>
+          </div>
+        </div>
+      <% }); %>
+    <% } %>
+  </div>
+</div>
+

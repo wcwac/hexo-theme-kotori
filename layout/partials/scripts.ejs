@@ -1,0 +1,15 @@
+
+<% if (config.theme_config.scripts !== undefined && config.theme_config.scripts.length > 0) { %>
+    <% config.theme_config.scripts.forEach(url => { %>
+      <script src="<%=url%>"></script>
+    <% }); %>
+  <% } %>
+  <script>
+    window.FPConfig = {
+      delay: 0,
+      ignoreKeywords: [],
+      maxRPS: 3,
+      hoverDelay: 50,
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"></script>

@@ -1,0 +1,19 @@
+{
+  "name": "hexo-theme-kotori",
+  "version": "1.0.0",
+  "description": "A hexo theme",
+  "scripts": {
+    "build": "tailwindcss -i ./source/css/tailwind.source.css -o ./source/css/style.css"
+  },
+  "keywords": [
+    "hexo",
+    "theme",
+    "kotori"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.10",
+    "tailwindcss": "^3.3.5"
+  }
+}

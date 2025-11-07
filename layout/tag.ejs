@@ -1,0 +1,33 @@
+
+<div class="max-w-3xl mx-auto text-lg px-4 sm:px-6 lg:px-8">
+  <!-- Title Section -->
+  <div class="content-title mb-8 text-center">
+    <h2 class="page-title font-semibold">
+      Tag:
+      <span class="text-black"><%- page.tag %></span>
+    </h2>
+  </div>
+
+  <!-- Post List -->
+  <% page.posts.sort('date', -1).forEach(function(post) { %>
+    <article class="post-preview">
+      <div class="post-preview-content">
+          <a href="<%- url_for(post.path) %>">
+              <%= post.title %>
+          </a>
+          <span class="post-preview-date"><%= date(post.date, 'YYYY-MM-DD') %></span>
+      </div>
+    </article>
+  <% }) %>
+  
+  <!-- Pagination -->
+  <div class="flex justify-center gap-2 mt-8">
+    <% if (page.prev) { %>
+        <a href="<%- url_for(page.prev_link) %>" class="btn btn-outline">Prev</a>
+    <% } %>
+    <span class="btn btn-ghost"><%= page.current %> / <%= page.total %></span>
+    <% if (page.next) { %>
+        <a href="<%- url_for(page.next_link) %>" class="btn btn-outline">Next</a>
+    <% } %>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+
+<main class="flex-1 container mx-auto px-4 md:px-6 lg:px-8 relative min-h-screen sm:max-w-4xl">
+  <h1 class="page-title font-extrabold">
+    <%= page.title %>
+  </h1>
+
+  <div class="post-meta">
+    <div class="post-meta-item">
+      <svg class="w-5 h-5 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+      </svg>
+      <p>
+        <%= date(page.date, "YYYY-MM-DD" ) %>
+      </p>
+    </div>
+
+    <% if (page.tags && page.tags.length) { %>
+      <div class="post-meta-tags">
+        <svg class="w-5 h-5 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M20.618 5.916A2 2 0 0019 5H5a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 001.916-1.618L21 12l-0.382-6.084z">
+            </path>
+        </svg>
+        <% page.tags.forEach(tag=> { %>
+          <a href="<%= url_for(tag.path) %>">
+            <%= tag.name %>
+          </a>
+          <% }) %>
+      </div>
+      <% } %>
+  </div>
+
+  <div class="divider"></div>
+  <article class="article prose-img:rounded-md prose-img:shadow-md dark:prose-invert">
+    <%- page.content %>
+  </article>
+
+  <div class="post-nav">
+    <% if (page.prev) { %>
+      <a href="<%- url_for(page.prev.path) %>" class="post-nav-link">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        <%= page.prev.title %>
+      </a>
+    <% } else { %>
+      <div></div>
+    <% } %>
+
+    <% if (page.next) { %>
+      <a href="<%- url_for(page.next.path) %>" class="post-nav-link">
+        <%= page.next.title %>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    <% } %>
+  </div>
+</main>

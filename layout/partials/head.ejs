@@ -1,0 +1,41 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<% 
+    let pageTitleText = page.title || config.title;
+    if (is_archive()) {
+        pageTitleText = 'Archives';
+        if (is_month()) {
+            pageTitleText += ': ' + page.year + '/' + page.month;
+        } else if (is_year()) {
+            pageTitleText += ': ' + page.year;
+        }
+    } else if (is_category()) {
+        pageTitleText = 'Category: ' + page.category;
+    } else if (is_tag()) {
+        pageTitleText = 'Tag: ' + page.tag;
+    }
+%>
+<title>
+    <% if (pageTitleText && pageTitleText !== config.title) { %>
+        <%- pageTitleText %> | 
+    <% } %>
+    <%- config.title %>
+</title>
+<% if (config.theme_config.favicon){ %>
+  <link rel="icon" href="<%- url_for(config.theme_config.favicon) %>">
+<% } %>
+<% if(config.author){ %>
+    <meta name="author" content="<%- config.author %>">
+<% } %>
+<% if(config.description){ %>
+    <meta name="description" content="<%= config.description %>">
+<% } %>
+<% if(page.keywords || config.keywords){ %>
+    <meta name="keywords" content="<%= page.keywords || config.keywords %>">
+<% } %>
+<% if (config.theme_config.rss){ %>
+  <link rel="alternate" href="<%= url_for(config.theme_config.rss) %> " title="<%= config.title %>" type="application/atom+xml">
+<% } %>
+<!-- <link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.css" rel="stylesheet"/> -->
+<link href="https://fontsapi.zeoseven.com/292/main/result.css" rel="stylesheet">
+<%- css(['/css/style.css']) %>

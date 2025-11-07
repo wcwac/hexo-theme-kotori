@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: theme(colors.blue.500);
+    --color-secondary: theme(colors.gray.500);
+    --color-text: theme(colors.zinc.800);
+    --color-text-light: theme(colors.zinc.500);
+    --color-text-lighter: theme(colors.zinc.600);
+    --color-bg: theme(colors.white);
+    --color-bg-alt: theme(colors.zinc.100);
+    --color-border: theme(colors.zinc.200);
+    --color-link: theme(colors.zinc.700);
+    --color-link-hover: theme(colors.black);
+
+    --font-sans: theme(fontFamily.sans);
+    --font-serif: "LXGW WenKai", "Noto Serif SC", serif;
+
+    /* Syntax Highlighting */
+    --code-background: theme(colors.zinc.100);
+    --code-foreground: theme(colors.zinc.800);
+    --code-comment: theme(colors.zinc.500);
+    --code-keyword: theme(colors.blue.600);
+    --code-string: theme(colors.emerald.600);
+    --code-number: theme(colors.amber.600);
+    --code-function: theme(colors.purple.600);
+    --code-class: theme(colors.pink.600);
+    --code-tag: theme(colors.sky.600);
+    --code-attribute: theme(colors.violet.600);
+    --code-variable: theme(colors.indigo.600);
+
+    --tw-prose-pre-bg: var(--code-background);
+    --tw-prose-pre-code: var(--code-foreground);
+  }
+
+  .dark {
+    --color-text: theme(colors.zinc.200);
+    --color-text-light: theme(colors.zinc.400);
+    --color-text-lighter: theme(colors.zinc.500);
+    --color-bg: theme(colors.zinc.900);
+    --color-bg-alt: theme(colors.zinc.800);
+    --color-border: theme(colors.zinc.700);
+    --color-link: theme(colors.zinc.300);
+    --color-link-hover: theme(colors.white);
+
+    /* Syntax Highlighting */
+    --code-background: theme(colors.zinc.800);
+    --code-foreground: theme(colors.zinc.200);
+    --code-comment: theme(colors.zinc.400);
+    --code-keyword: theme(colors.blue.400);
+    --code-string: theme(colors.emerald.400);
+    --code-number: theme(colors.amber.400);
+    --code-function: theme(colors.purple.400);
+    --code-class: theme(colors.pink.400);
+    --code-tag: theme(colors.sky.400);
+    --code-attribute: theme(colors.violet.400);
+    --code-variable: theme(colors.indigo.400);
+
+    --tw-prose-invert-pre-bg: var(--code-background);
+    --tw-prose-invert-pre-code: var(--code-foreground);
+  }
+
+  html {
+    font-family: var(--font-serif);
+    scrollbar-gutter: stable;
+  }
+  
+  body {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+  }
+
+  a:hover {
+    color: var(--color-link-hover);
+  }
+}
+
+@layer components {
+  .link {
+    @apply text-zinc-700 hover:text-black;
+  }
+
+  .nav-link {
+    @apply text-zinc-500 hover:text-black;
+  }
+
+  .nav-link.active {
+    @apply text-black font-medium;
+  }
+
+  .social-link {
+    @apply rounded-full hover:bg-zinc-200;
+  }
+
+  .article {
+    @apply prose prose-base lg:prose-lg max-w-none p-6 md:p-8 m-0
+    prose-headings:font-serif prose-headings:font-medium prose-headings:mb-4
+    prose-headings:before:content-['#'] prose-headings:before:mr-2 prose-headings:before:text-lg prose-headings:before:text-zinc-500
+    prose-blockquote:border-l-4 prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:bg-zinc-100
+    prose-figcaption:text-sm prose-figcaption:text-zinc-500 prose-figcaption:mt-2 prose-figcaption:text-center
+    prose-img:rounded-md prose-img:shadow-md
+    ;
+  }
+
+  .btn {
+      @apply px-4 py-2 rounded-md;
+  }
+
+  .btn-outline {
+      @apply border border-zinc-500 text-zinc-500 hover:bg-zinc-100;
+  }
+
+  .btn-ghost {
+      @apply hover:bg-zinc-100;
+  }
+
+  .divider {
+      @apply border-t border-zinc-200 my-4;
+  }
+
+  .tag-container {
+    @apply max-w-3xl mx-auto my-8 p-6 bg-white text-lg;
+  }
+
+  .tag-cloud-link {
+    @apply inline-block p-2 m-1 bg-zinc-100 dark:bg-zinc-700 rounded-md hover:bg-zinc-200 dark:hover:bg-zinc-600 hover:scale-110 transition-all duration-300;
+  }
+
+  .page-title {
+    @apply text-3xl text-zinc-800 text-center mb-6;
+  }
+
+  .post-meta {
+    @apply flex flex-col sm:flex-row justify-center items-center mt-4 gap-2 sm:gap-4 text-sm font-semibold text-zinc-500;
+  }
+
+  .post-meta-item {
+    @apply flex items-center space-x-1;
+  }
+
+  .post-meta-tags {
+    @apply flex items-center flex-wrap justify-center gap-x-2;
+  }
+
+  .post-nav {
+    @apply flex justify-between items-center mt-12;
+  }
+
+  .post-nav-link {
+    @apply flex items-center hover:underline;
+  }
+
+  .post-preview {
+    @apply m-4;
+  }
+
+  .post-preview-content {
+    @apply flex flex-col sm:flex-row justify-between items-start sm:items-center;
+  }
+
+  .post-preview-date {
+    @apply text-zinc-600 sm:ml-4;
+  }
+
+  .archive-post-item {
+    @apply mb-4 p-4 transition-all duration-300;
+  }
+
+  .archive-post-date {
+    @apply text-sm text-zinc-500;
+  }
+
+  .archive-post-title {
+    @apply text-lg font-medium;
+  }
+
+  .avatar {
+      @apply w-24 h-24 md:w-32 md:h-32 rounded-full shadow-lg transform transition-transform duration-500 hover:rotate-180;
+  }
+}
+
+
+.highlight {
+  @apply rounded-md shadow-md overflow-hidden;
+}
+
+.highlight pre {
+  @apply rounded-none m-0;
+}
+
+.highlight .gutter {
+  @apply p-0 select-none;
+}
+
+.highlight .code {
+  @apply w-full p-0;
+}
+.highlight .gutter pre {
+  @apply pr-0;
+}
+
+.code .string {
+  @apply text-green-500;
+}
+
+.code .keyword {
+  @apply text-blue-500;
+}
+
+.code .number,
+.code .literal {
+  @apply text-pink-500;
+}
+
+.code .comment {
+  @apply text-gray-400;
+}
+
+.code .attr,
+.code .interface {
+  @apply text-blue-600;
+}
+
+.code .built_in,
+.code .variable {
+  @apply text-purple-500;
+}
+
+.code .meta {
+  @apply text-red-500;
+}
+
+.code .section {
+  @apply text-orange-500;
+}
+
+.code .function {
+  @apply text-yellow-500;
+}
+
+.code .parameter {
+  @apply text-indigo-500;
+}
+
+.code .operator {
+  @apply text-gray-600;
+}
+
+.code .class-name {
+  @apply text-teal-500;
+}
+
+.code .type {
+  @apply text-pink-600;
+}
+
+.code .decorator {
+  @apply text-purple-600;
+}
