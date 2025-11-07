@@ -53,4 +53,4 @@ Kotori theme can be configured via the `_config.yml` file located in the theme's
 
 ## Demo
 
-Experience the Kotori theme live: [https://wcac.page](https://wcac.page)
+Experience the Kotori theme live: [Demo](https://wcac.page)
